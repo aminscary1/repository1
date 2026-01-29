@@ -1,0 +1,87 @@
+body{
+    margin: 0;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB, #1E90FF);
+    min-height: 100vh;
+    overflow: hidden;
+}
+.game-container{
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+.score{
+    font-size: 24px;
+    margin: 15px 0;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+#click-area{
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    box-shadow: 0 0 10px rgba(255,255,255, 0.7);
+}
+#click-area:active{
+    transform: scale(0.95);
+}
+.upgrades, .actions{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0;
+}
+button{
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.3);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover{
+    background: rgba(255,255,255, 0.5);
+}
+.snowflake{
+    position:fixed;
+    font-size: 24px;
+    user-select: none;
+    pointer-events: none;
+    animation: none;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    to {
+        transform: translateY(100vh)
+    }
+}
+@keyframes fall{
+    0% {
+        transform: translate(0,0) rotate(0deg);
+    }
+    25% {
+        transform: translate(20px, 25vh) rotate(20deg);
+    }
+    50% {
+        transform: translate(-10px, 50vh) rotate(0deg);
+    }
+    75% {
+        transform: translate(15px, 75vh) rotate(-15deg);
+    }
+    100% {
+        transform: translate(0, 100vh) rotate(10deg);
+    }
+}
